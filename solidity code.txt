@@ -1,0 +1,96 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract OrphanRequest {
+
+    struct Request {
+        string orphanName;
+        string category;
+        string description;
+        string urgency;
+        string addressInfo;
+        string contactNumber;
+        uint requestedAmount;
+        bool isPaymentRequest;
+        address requester;
+    }
+
+    mapping(uint => Request) public requests;
+    uint public requestCount;
+
+    event RequestCreated(
+        uint requestId,
+        string orphanName,
+        string category,
+        string urgency,
+        bool isPaymentRequest,
+        address requester
+    );
+
+    // ✅ Add a new request (either item or payment)
+    function addRequest(
+        string memory _orphanName,
+        string memory _category,
+        string memory _description,
+        string memory _urgency,
+        string memory _addressInfo,
+        string memory _contactNumber,
+        uint _requestedAmount,
+        bool _isPaymentRequest
+    ) public {
+        requestCount++;
+
+        // Store directly in mapping (no local struct variable)
+        requests[requestCount] = Request({
+            orphanName: _orphanName,
+            category: _category,
+            description: _description,
+            urgency: _urgency,
+            addressInfo: _addressInfo,
+            contactNumber: _contactNumber,
+            requestedAmount: _requestedAmount,
+            isPaymentRequest: _isPaymentRequest,
+            requester: msg.sender
+        });
+
+        emit RequestCreated(
+            requestCount,
+            _orphanName,
+            _category,
+            _urgency,
+            _isPaymentRequest,
+            msg.sender
+        );
+    }
+
+    // ✅ Get request details by ID
+    function getRequest(uint _requestId) public view returns (
+        string memory orphanName,
+        string memory category,
+        string memory description,
+        string memory urgency,
+        string memory addressInfo,
+        string memory contactNumber,
+        uint requestedAmount,
+        bool isPaymentRequest,
+        address requester
+    ) {
+        Request storage req = requests[_requestId];
+        return (
+            req.orphanName,
+            req.category,
+            req.description,
+            req.urgency,
+            req.addressInfo,
+            req.contactNumber,
+            req.requestedAmount,
+            req.isPaymentRequest,
+            req.requester
+        );
+    }
+
+    // ✅ Get total number of requests
+    function getTotalRequests() public view returns (uint) {
+        return requestCount;
+    }
+}

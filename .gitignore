@@ -1,0 +1,14 @@
+/build/
+/dist/
+/tomcat-base/
+/nbproject/private/
+/CORRECT NEW DB/
+*.class
+*.war
+*.log
+*.env
+.env
+.env.*
+!.env.example
+*.sql
+!/database/schema.sql
