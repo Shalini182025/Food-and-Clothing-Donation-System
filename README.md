@@ -1,12 +1,12 @@
 # Food Wastage Management System
 
-Food Wastage Management is a Java web application for connecting donors, hotels, orphanages, and delivery volunteers. It supports food and clothing donations, orphanage requests, payment tracking, delivery allocation, request status tracking, reviews, and basic sentiment analysis.
+Food Wastage Management is a Java web application for connecting donors, hotels, orphanages and delivery volunteers. It supports food and clothing donations, orphanage requests, payment tracking, delivery allocation, request status tracking, reviews and basic sentiment analysis.
 
 ## Features
 
-- Donor, hotel, orphanage, delivery volunteer, and administrator portals
+- Donor, hotel, orphanage, delivery volunteer and administrator portals
 - Food and clothing donation registration
-- Requests for food, clothing, and money
+- Requests for food, clothing and money
 - Volunteer/delivery assignment and status updates
 - Location and route information
 - Donor and orphanage account/balance management
@@ -104,10 +104,10 @@ The Java sources build with `ant clean dist`. Deploy `dist/food_wastage.war` to 
 
 ## Main Application Areas
 
-- **Donor:** register, log in, upload food/clothing donations, donate money, and view responses
-- **Hotel:** register, log in, upload surplus food, and view requests
-- **Orphanage:** register, log in, request items or money, and track requests
-- **Delivery volunteer:** register, log in, receive allocations, and update delivery status
+- **Donor:** register, log in, upload food/clothing donations, donate money and view responses
+- **Hotel:** register, log in, upload surplus food and view requests
+- **Orphanage:** register, log in, request items or money and track requests
+- **Delivery volunteer:** register, log in, receive allocations and update delivery status
 - **Administrator:** manage users and delivery operations
 
 ## Configuration Notes
